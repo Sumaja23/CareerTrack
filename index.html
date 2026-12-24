@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack - AI Career Guidance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2>CareerTrack</h2>
+    <div class="nav-links">
+        <a href="#home" onclick="showHome()">Home</a>
+        <a href="#aboutPage" onclick="showPage('aboutPage')">About</a>
+        <a href="#contactPage" onclick="showPage('contactPage')">Contact</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero page" id="home">
+    <span class="hero-tag">YOUR FUTURE STARTS HERE</span>
+    <h1>Discover Your Future Career</h1>
+    <p>Explore careers based on your education, subjects, skills and job roles.</p>
+
+    <button onclick="showPage('studentForm')">
+        Get Started
+    </button>
+</section>
+
+<!-- LOGIN AND REGISTRATION -->
+<section class="form-section page" id="authPage">
+
+    <div class="section-heading">
+        <span class="step-label">WELCOME</span>
+        <h2>Welcome to CareerTrack</h2>
+        <p>Create an account or login to explore your career opportunities.</p>
+    </div>
+
+    <div class="about-content">
+
+        <!-- REGISTRATION -->
+        <div class="about-card">
+            <h3>Create Your Account</h3>
+            <p>New to CareerTrack? Register here.</p>
+
+            <form id="registrationForm" action="/register" method="POST">
+
+                <div class="form-field">
+                    <label for="registerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="registerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="registerPassword">Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        placeholder="Create a password (minimum 8 characters)"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Register</button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="about-card">
+            <h3>Login to Your Account</h3>
+            <p>Already registered? Login here.</p>
+
+            <form id="loginForm" action="/login" method="POST">
+
+                <div class="form-field">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION DETAILS -->
+<section class="form-section page" id="studentForm">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 01</span>
+        <h2>Education Details</h2>
+        <p>Select your education level and course details.</p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step active">
+            <span>01</span><small>Education</small>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span>02</span><small>Skills</small>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span>03</span><small>Job Roles</small>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span>04</span><small>Careers</small>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step">
+            <span>05</span><small>Roadmap</small>
+        </div>
+    </div>
+
+    <form id="careerForm">
+
+        <div class="form-field">
+            <label for="educationLevel">Education Level</label>
+            <select id="educationLevel" required>
+                <option value="">Select Education Level</option>
+                <option value="Undergraduate">Undergraduate (UG)</option>
+                <option value="Postgraduate">Postgraduate (PG)</option>
+                <option value="Professional Courses">Professional Courses</option>
+                <option value="Other Qualifications">Other Qualifications</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="course">Course</label>
+            <select id="course" required disabled>
+                <option value="">Select Course</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="specialization">Branch / Specialization</label>
+            <select id="specialization" required disabled>
+                <option value="">Select Branch / Specialization</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="year">Current Year / Level</label>
+            <select id="year" required>
+                <option value="">Select Current Year / Level</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>Final Year</option>
+                <option>Completed</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="name">Your Name</label>
+            <input
+                type="text"
+                id="name"
+                value=""
+                placeholder="Enter Your Name"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                value=""
+                placeholder="Enter Your Email"
+                required
+            >
+        </div>
+
+        <div class="subject-box">
+            <h3>📚 Subjects Related to Your Course</h3>
+            <p>These subjects are suggested based on your selection.</p>
+
+            <div id="subjectList" class="subject-list">
+                <p class="empty-message">
+                    Select your course and specialization first.
+                </p>
+            </div>
+        </div>
+
+        <button type="submit">Continue to Skills →</button>
+
+    </form>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section page" id="skillsPage">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 02</span>
+        <h2>Skills Assessment</h2>
+        <p>Select the skills you already know. Course-related suggestions are shown below.</p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step completed"><span>01</span><small>Education</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step active"><span>02</span><small>Skills</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>03</span><small>Job Roles</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>04</span><small>Careers</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>05</span><small>Roadmap</small></div>
+    </div>
+
+    <div class="suggested-skills-box">
+        <h3>Skills Related to Your Education</h3>
+        <p id="skillSuggestionText">Your suggested skills will appear here.</p>
+        <div id="suggestedSkills" class="suggested-skills"></div>
+    </div>
+
+    <form id="skillsForm">
+
+        <h3 class="subheading">Other Relevant Skills</h3>
+        <div id="otherSkillsContainer" class="skills-container"></div>
+
+        <div class="level-box">
+            <h3>What is your overall skill level?</h3>
+
+            <select id="skillLevel" required>
+                <option value="">Select Your Skill Level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+        </div>
+
+        <div class="form-buttons">
+            <button
+                type="button"
+                class="secondary-button"
+                onclick="showPage('studentForm')"
+            >
+                Back
+            </button>
+
+            <button type="submit">
+                Continue to Job Roles →
+            </button>
+        </div>
+
+    </form>
+</section>
+
+<!-- JOB ROLES -->
+<section class="interests-section page" id="interestsPage">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 03</span>
+        <h2>Explore Your Job Roles</h2>
+        <p>Select the job roles you want to explore. You can choose multiple options.</p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step completed"><span>01</span><small>Education</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>02</span><small>Skills</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step active"><span>03</span><small>Job Roles</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>04</span><small>Careers</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>05</span><small>Roadmap</small></div>
+    </div>
+
+    <form id="interestsForm">
+
+        <div class="interests-container" id="interestsContainer"></div>
+
+        <p class="selection-note">
+            You can select more than one job role.
+        </p>
+
+        <div class="form-buttons">
+            <button
+                type="button"
+                class="secondary-button"
+                onclick="showPage('skillsPage')"
+            >
+                Back
+            </button>
+
+            <button type="submit">
+                Get My Career Recommendations →
+            </button>
+        </div>
+
+    </form>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="recommendations-section page" id="recommendationsPage">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 04</span>
+        <h2>Your Career Recommendations</h2>
+        <p>Explore career paths based on your education, skills and selected job roles.</p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step completed"><span>01</span><small>Education</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>02</span><small>Skills</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>03</span><small>Job Roles</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step active"><span>04</span><small>Careers</small></div>
+        <div class="progress-line"></div>
+        <div class="progress-step"><span>05</span><small>Roadmap</small></div>
+    </div>
+
+    <div class="student-summary" id="studentSummary"></div>
+    <div class="recommendations-container" id="recommendationsContainer"></div>
+
+    <div class="form-buttons">
+        <button
+            class="secondary-button"
+            onclick="showPage('interestsPage')"
+        >
+            Back
+        </button>
+
+        <button onclick="startAgain()">Start Again</button>
+    </div>
+
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section page" id="roadmapPage">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 05</span>
+        <h2 id="roadmapTitle">Your Learning Roadmap</h2>
+        <p>Follow the learning steps and practise what you learn.</p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step completed"><span>01</span><small>Education</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>02</span><small>Skills</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>03</span><small>Job Roles</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed"><span>04</span><small>Careers</small></div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step active"><span>05</span><small>Roadmap</small></div>
+    </div>
+
+    <div class="roadmap-content" id="roadmapContent"></div>
+
+    <div class="form-buttons">
+        <button
+            type="button"
+            class="secondary-button"
+            onclick="showPage('recommendationsPage')"
+        >
+            Back to Recommendations
+        </button>
+
+        <button
+            type="button"
+            onclick="showPage('feedbackPage')"
+        >
+            Continue to Student Feedback →
+        </button>
+    </div>
+
+</section>
+
+<!-- STUDENT FEEDBACK PAGE -->
+<section class="form-section page" id="feedbackPage">
+
+    <div class="section-heading">
+        <span class="step-label">STEP 06</span>
+        <h2>Student Feedback</h2>
+        <p>
+            Please share your feedback about CareerTrack.
+            Your response helps us improve the platform.
+        </p>
+    </div>
+
+    <div class="progress-tracker">
+        <div class="progress-step completed">
+            <span>01</span><small>Education</small>
+        </div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed">
+            <span>02</span><small>Skills</small>
+        </div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed">
+            <span>03</span><small>Job Roles</small>
+        </div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed">
+            <span>04</span><small>Careers</small>
+        </div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step completed">
+            <span>05</span><small>Roadmap</small>
+        </div>
+        <div class="progress-line active-line"></div>
+        <div class="progress-step active">
+            <span>06</span><small>Feedback</small>
+        </div>
+    </div>
+
+    <div class="about-card" style="max-width: 800px; margin: 0 auto;">
+
+        <h3>📝 Feedback Form</h3>
+
+        <p style="margin-bottom: 20px;">
+            Your feedback is valuable to us.
+            Kindly fill out the form below after exploring your career roadmap.
+        </p>
+
+        <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLScSnIaaJWTFqRW6AGdCRRnTotVjVjh7hBq6OirD1R-Mg8vtCA/viewform?embedded=true"
+            width="100%"
+            height="1685"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            style="border: none; display: block; width: 100%;"
+            title="CareerTrack Student Feedback Form"
+        >
+            Loading…
+        </iframe>
+
+    </div>
+
+    <div class="form-buttons" style="margin-top: 30px;">
+
+        <button
+            type="button"
+            class="secondary-button"
+            onclick="showPage('roadmapPage')"
+        >
+            Back to Roadmap
+        </button>
+
+        <button
+            type="button"
+            onclick="showHome()"
+        >
+            Back to Home
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+<section class="about-section page" id="aboutPage">
+
+    <div class="section-heading">
+        <span class="step-label">ABOUT US</span>
+        <h2>About CareerTrack</h2>
+        <p>Helping students discover career opportunities and build their future.</p>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-card">
+            <div class="about-icon">🎯</div>
+            <h3>Our Purpose</h3>
+            <p>
+                CareerTrack is an AI-based career guidance platform designed
+                to help students explore suitable career opportunities based
+                on their education, subjects, skills and selected job roles.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">🚀</div>
+            <h3>Our Objective</h3>
+            <p>
+                Our objective is to make career exploration easier by
+                providing relevant career suggestions, skill recommendations
+                and learning roadmaps.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">💡</div>
+            <h3>Our Features</h3>
+            <p>
+                Explore education-related skills, select multiple job roles,
+                view career recommendations and follow separate
+                learning roadmaps for your chosen career fields.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="about-mission">
+        <h3>Our Mission</h3>
+        <p>
+            To guide students in understanding their strengths, exploring
+            career possibilities and identifying the skills they can develop
+            to move towards their career goals.
+        </p>
+
+        <button onclick="showPage('studentForm')">
+            Explore Careers →
+        </button>
+    </div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+<section class="contact-section page" id="contactPage">
+
+    <div class="section-heading">
+        <span class="step-label">GET IN TOUCH</span>
+        <h2>Contact Us</h2>
+        <p>Have a question or suggestion? Send us a message.</p>
+    </div>
+
+    <div class="contact-content">
+
+        <div class="contact-info">
+            <h3>We Would Love to Hear From You!</h3>
+
+            <p>
+                If you have questions, suggestions or feedback about
+                CareerTrack, you can share them using the form.
+            </p>
+
+            <div class="contact-info-item">
+                <span>📩</span>
+                <div>
+                    <h4>Email Support</h4>
+                    <p>Enter your message in the contact form.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-item">
+                <span>💬</span>
+                <div>
+                    <h4>Feedback</h4>
+                    <p>Your suggestions can help improve CareerTrack.</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm"
+              action="/contact" method="POST">
+
+            <div class="form-field">
+                <label for="contactName">Your Name</label>
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="contactEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="contactSubject">Subject</label>
+                <input
+                    type="text"
+                    id="contactSubject"
+                    name="subject"
+                    placeholder="Enter message subject"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="contactMessage">Your Message</label>
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    placeholder="Write your message here..."
+                    rows="5"
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit">Send Message →</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- HIDDEN BACKEND PROFILE FORM -->
+<iframe name="profileSaveFrame" hidden></iframe>
+
+<form
+    id="backendProfileForm"
+    action="/save-profile"
+    method="POST"
+    target="profileSaveFrame"
+    hidden
+>
+
+    <input type="hidden" name="education_level" id="backendEducationLevel">
+    <input type="hidden" name="course" id="backendCourse">
+    <input type="hidden" name="specialization" id="backendSpecialization">
+    <input type="hidden" name="year" id="backendYear">
+    <input type="hidden" name="skill_level" id="backendSkillLevel">
+
+    <div id="backendSubjects"></div>
+    <div id="backendSkills"></div>
+    <div id="backendInterests"></div>
+
+</form>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 CareerTrack | AI Career Guidance Platform</p>
+    <p class="footer-note">Learn • Explore • Build Your Future</p>
+
+    <div class="footer-links">
+        <a href="#home" onclick="showHome()">Home</a>
+        <a href="#aboutPage" onclick="showPage('aboutPage')">About</a>
+        <a href="#contactPage" onclick="showPage('contactPage')">Contact</a>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+    const isStudentLoggedIn = false;
+</script>
+
+<script src="script.js"></script>
+
+<!-- INITIAL PAGE CONTROL -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        showPage("home");
+    });
+</script>
+
+</body>
+</html>
+    
